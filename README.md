@@ -9,6 +9,7 @@ Alumna CSS is a micro-library for rapid and responsive front-end interface devel
 - [Overlay](#overlay)
 - [Table wrap](#table-wrap)
 - [App shell](#app-shell)
+- [Safe area](#safe-area)
 - [Changelog](#changelog)
 
 ## Install and Quick Start
@@ -457,8 +458,25 @@ A collapsed rail with groups, a search field that hides, and nested links:
 </script>
 ```
 
+## Safe area
+
+`.safe-top`, `.safe-right`, `.safe-bottom`, and `.safe-left` each set one padding from `env(safe-area-inset-*)`. `.safe` sets all four.
+
+Do not put these classes on `.shell`. A full-bleed map stays at the screen edge. Put the classes on the chrome around the map.
+
+The viewport meta must include `viewport-fit=cover`. Without that value, the insets stay 0.
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<main class="safe">
+  <h1>Title</h1>
+</main>
+```
+
 ## Changelog
 
+- Unreleased
+    - **New:** Safe-area utilities `.safe-top`, `.safe-right`, `.safe-bottom`, `.safe-left`, and `.safe`. Each side class sets that padding from `env(safe-area-inset-*)`. `.safe` sets all four. `.shell` does not include this padding.
 - 3.1.0
     - **New:** `.topbar[data-pin]` sticks a topbar to the top of a scrolling ancestor (`position: sticky`, `top: 0`, `z-index: 10`). Background is not included.
 - Docs

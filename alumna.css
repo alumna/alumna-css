@@ -804,3 +804,27 @@ summary.sidebar-link::-webkit-details-marker {
     width: 100%;
     overflow-x: auto;
 }
+
+/* SAFE AREA
+   One padding per side from the viewport inset. .safe sets all four.
+   Do not put these classes on .shell. A full-bleed map stays at the screen edge.
+*/
+.safe-top {
+    padding-top: env(safe-area-inset-top);
+}
+
+.safe-right {
+    padding-right: env(safe-area-inset-right);
+}
+
+.safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-left {
+    padding-left: env(safe-area-inset-left);
+}
+
+.safe {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
